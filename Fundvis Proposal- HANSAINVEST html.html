@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundvis Proposal — HansaInvest</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f3f0;
+            color: #2c2c2c;
+            overflow-x: hidden;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f3f0 0%, #e8e6e3 100%);
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f5f3f0 0%, #e8e6e3 100%);
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="%23c9b8a8" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="%23f5f3f0"/><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            display: flex;
+            flex-direction: column;
+            padding: 60px 80px;
+            position: relative;
+            overflow: auto;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Decorative elements */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 184, 168, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .slide::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(201, 184, 168, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            min-height: calc(100vh - 120px);
+        }
+
+        /* Slide indicator */
+        .slide-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .slide-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(44, 44, 44, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slide-dot.active {
+            background: #d4a574;
+            transform: scale(1.2);
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #d4a574;
+            padding-bottom: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+            display: block;
+        }
+
+        .proposal-title {
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: right;
+        }
+
+        /* ===== SLIDE 1: OVERVIEW ===== */
+        .slide-1 { display: none; }
+        .slide-1.active { display: flex; }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            flex: 1;
+        }
+
+        .left-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .title-block { margin-bottom: 30px; }
+
+        .proposal-heading {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .pricing-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #d4a574;
+        }
+
+        .pricing-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 56px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .price-period {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 14px;
+        }
+
+        /* New: pricing meta block */
+        .pricing-meta {
+            margin: 10px 0 18px;
+            padding: 12px 14px;
+            background: #f9f8f6;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.7;
+        }
+        .pricing-meta span { display: block; margin-bottom: 4px; }
+        .pricing-meta .muted { color: #999; margin-top: 6px; }
+
+        .pricing-details {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.8;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .pricing-details span {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .pricing-details strong { color: #2c2c2c; }
+
+        .right-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .module-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            border-top: 3px solid #d4a574;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .module-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #d4a574;
+            margin-bottom: 8px;
+        }
+
+        .module-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .module-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .expand-hint {
+            font-size: 11px;
+            color: #d4a574;
+            margin-top: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .timeline-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .timeline-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .timeline-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .timeline-phase {
+            font-size: 11px;
+            font-weight: 600;
+            color: #d4a574;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .timeline-duration {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .timeline-dot {
+            width: 8px;
+            height: 8px;
+            background: #d4a574;
+            border-radius: 50%;
+            margin: 8px auto;
+        }
+
+        /* ===== SLIDE 2: DETAILED MODULES ===== */
+        .slide-2 { display: none; }
+        .slide-2.active { display: flex; }
+
+        .modules-detailed {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            flex: 1;
+        }
+
+        .module-detail-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #d4a574;
+            transition: all 0.3s ease;
+        }
+
+        .module-detail-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .module-detail-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .module-detail-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #d4a574;
+            width: 50px;
+            height: 50px;
+            background: #f5f3f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .module-detail-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .module-detail-subtitle {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .feature-list li {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .feature-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #d4a574;
+            font-weight: bold;
+        }
+
+        .benefits-section {
+            background: #f9f8f6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .benefits-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .benefit-item {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .benefit-item:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #d4a574;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 12px;
+            color: #999;
+            margin-top: auto;
+        }
+
+        .footer-left {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .footer-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .acceptance-section {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none; /* important for <a> */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-accept {
+            background: #2c2c2c;
+            color: white;
+        }
+
+        .btn-accept:hover {
+            background: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-decline {
+            background: white;
+            color: #2c2c2c;
+            border: 2px solid #2c2c2c;
+        }
+
+        .btn-decline:hover { background: #f5f3f0; }
+
+        .btn-nav {
+            background: #d4a574;
+            color: white;
+            padding: 10px 20px;
+            font-size: 12px;
+        }
+
+        .btn-nav:hover { background: #c9955f; }
+        .btn-nav:disabled { background: #ddd; cursor: not-allowed; }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* Modal for expanded details */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 780px;
+            width: calc(100% - 80px);
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover { color: #2c2c2c; }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .modal-section { margin-bottom: 25px; }
+
+        .modal-section-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            color: #d4a574;
+        }
+
+        /* Responsive */
+        @media (max-width: 1600px) {
+            .slide { padding: 40px 60px; }
+            .proposal-heading { font-size: 40px; }
+            .price { font-size: 48px; }
+            .main-grid { gap: 30px; }
+        }
+
+        @media (max-width: 1200px) {
+            .main-grid { grid-template-columns: 1fr; gap: 25px; }
+            .modules-grid { grid-template-columns: 1fr 1fr; }
+            .modules-detailed { grid-template-columns: 1fr; }
+            .slide { padding: 30px 40px; }
+        }
+
+        @media print {
+            body { background: white; }
+            .slide {
+                width: 100%;
+                height: auto;
+                min-height: 100vh;
+                padding: 40px;
+            }
+            .slide-indicator, .nav-buttons { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- SLIDE 1: OVERVIEW -->
+        <div class="slide slide-1 active">
+            <div class="content">
+                <div class="header">
+                    <div class="logo">
+                        <img src="fundvis-logo.png" alt="Fundvis" class="logo-img" />
+                    </div>
+                    <div class="proposal-title">Formal Proposal — For HansaInvest</div>
+                </div>
+
+                <div class="main-grid">
+                    <div class="left-section">
+                        <div class="title-block">
+                            <h1 class="proposal-heading">Third Party Oversight Platform</h1>
+                            <p class="subtitle">
+                                Centralize due diligence, risk assessment, and ongoing monitoring of third-party delegates
+                                with streamlined workflows and AI-assisted insights.
+                            </p>
+                        </div>
+
+                        <div class="pricing-box">
+                            <div class="pricing-label">Annual License Fee</div>
+                            <div class="price">€55,500</div>
+                            <div class="price-period">per year (ex. VAT)</div>
+
+                            <div class="pricing-meta">
+                                <span><strong>Delegates:</strong> 150</span>
+                                <span><strong>Package C:</strong> €4,500</span>
+                                <span><strong>Base fee:</strong> +€1,500</span>
+                                <span class="muted">Excluding onboarding fee</span>
+                            </div>
+
+                            <div class="pricing-details">
+                                <span><strong>Includes:</strong></span>
+                                <span>✓ All 4 core modules</span>
+                                <span>✓ 10 internal users</span>
+                                <span>✓ 1 user per counterparty</span>
+                                <span>✓ AWS cloud hosting (Frankfurt)</span>
+                                <span>✓ 24/7 monitoring & support</span>
+                                <span style="margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">
+                                    <strong>Add-ons:</strong> €85/internal user, €40/external user
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-section">
+                        <div class="modules-grid">
+                            <div class="module-card" onclick="expandModule(0)">
+                                <div class="module-number">1.0</div>
+                                <div class="module-name">Due Diligence</div>
+                                <div class="module-desc">Automated DDQ distribution, centralized tracking, complete audit trail</div>
+                                <div class="expand-hint">Click to expand →</div>
+                            </div>
+                            <div class="module-card" onclick="expandModule(1)">
+                                <div class="module-number">2.0</div>
+                                <div class="module-name">Risk Assessment</div>
+                                <div class="module-desc">Structured workflows, KPI monitoring, incident management, regulatory integration</div>
+                                <div class="expand-hint">Click to expand →</div>
+                            </div>
+                            <div class="module-card" onclick="expandModule(2)">
+                                <div class="module-number">3.0</div>
+                                <div class="module-name">Planning & Scheduling</div>
+                                <div class="module-desc">Risk-based calendar, automated follow-ups, deadline management</div>
+                                <div class="expand-hint">Click to expand →</div>
+                            </div>
+                            <div class="module-card" onclick="expandModule(3)">
+                                <div class="module-number">4.0</div>
+                                <div class="module-name">AI Intelligence</div>
+                                <div class="module-desc">Document chatbot, personalized agents, predictive analytics</div>
+                                <div class="expand-hint">Click to expand →</div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-section">
+                            <div class="timeline-title">Implementation Timeline: 8-9 Weeks</div>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-phase">Planning</div>
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-duration">Weeks 1-2</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-phase">Config</div>
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-duration">Weeks 3-4</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-phase">Integration</div>
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-duration">Weeks 5-6</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-phase">Testing</div>
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-duration">Weeks 7-8</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-phase">Go-Live</div>
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-duration">Week 9</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div class="footer-left">
+                        <div class="footer-item">
+                            <span class="footer-label">Fundvis S.A.</span>
+                            <span>9, rue de Laboratoire, 1911 Luxembourg</span>
+                        </div>
+                        <div class="footer-item">
+                            <span class="footer-label">Compliance</span>
+                            <span>CSSF Compliant • ISO • GDPR • DORA</span>
+                        </div>
+                        <!-- Valid Until removed -->
+                    </div>
+
+                    <div class="acceptance-section">
+                        <a class="btn btn-accept"
+                           href="mailto:contact@fundvis.org?subject=Fundvis%20Proposal%20—%20Acceptance%20(HansaInvest)&body=Hello%20Fundvis%20Team%2C%0D%0A%0D%0AWe%20confirm%20we%20accept%20the%20proposal%20for%20the%20Third%20Party%20Oversight%20Platform.%0D%0A%0D%0ABest%20regards%2C%0D%0A">
+                            Accept Offer
+                        </a>
+
+                        <a class="btn btn-decline"
+                           href="mailto:contact@fundvis.org?subject=Fundvis%20Proposal%20—%20Change%20Request%20(HansaInvest)&body=Hello%20Fundvis%20Team%2C%0D%0A%0D%0AWe%20would%20like%20to%20request%20the%20following%20changes%3A%0D%0A-%20%0D%0A-%20%0D%0A%0D%0ABest%20regards%2C%0D%0A">
+                            Request Changes
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-nav" onclick="previousSlide()" disabled>← Previous</button>
+                    <button class="btn btn-nav" onclick="nextSlide()">Next: Details →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: DETAILED MODULES -->
+        <div class="slide slide-2">
+            <div class="content">
+                <div class="header">
+                    <div class="logo">
+                        <img src="fundvis-logo.png" alt="Fundvis" class="logo-img" />
+                    </div>
+                    <div class="proposal-title">Scope & Deliverables — For HansaInvest</div>
+                </div>
+
+                <div class="modules-detailed">
+                    <!-- Module 1 -->
+                    <div class="module-detail-card">
+                        <div class="module-detail-header">
+                            <div class="module-detail-number">1</div>
+                            <div>
+                                <div class="module-detail-title">Due Diligence Module</div>
+                                <div class="module-detail-subtitle">Automated Questionnaire Management</div>
+                            </div>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li>Automated distribution of standardized or tailored DDQs</li>
+                            <li>Centralized response dashboard</li>
+                            <li>Real-time status tracking</li>
+                            <li>Complete audit trail of all changes</li>
+                            <li>Secure document storage with version control</li>
+                            <li>Risk-based scheduling calendar</li>
+                            <li>Automated follow-up distribution</li>
+                            <li>Ad-hoc trigger capability</li>
+                        </ul>
+
+                        <div class="benefits-section">
+                            <div class="benefits-title">Key Benefits</div>
+                            <div class="benefit-item">Reduce questionnaire cycle time from weeks to hours</div>
+                            <div class="benefit-item">Eliminate email chains and scattered documentation</div>
+                            <div class="benefit-item">Maintain complete compliance documentation for audits</div>
+                        </div>
+                    </div>
+
+                    <!-- Module 2 -->
+                    <div class="module-detail-card">
+                        <div class="module-detail-header">
+                            <div class="module-detail-number">2</div>
+                            <div>
+                                <div class="module-detail-title">Risk Assessment Module</div>
+                                <div class="module-detail-subtitle">Continuous Monitoring & Compliance</div>
+                            </div>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li>Structured risk assessment workflows</li>
+                            <li>Real-time KPI monitoring and tracking</li>
+                            <li>Incident management system</li>
+                            <li>Direct connection to CSSF and regulators</li>
+                            <li>Counterparty performance analytics</li>
+                            <li>Flexible risk updating capabilities</li>
+                            <li>Automated alerts for deviations</li>
+                            <li>Historical data retention for audits</li>
+                        </ul>
+
+                        <div class="benefits-section">
+                            <div class="benefits-title">Key Benefits</div>
+                            <div class="benefit-item">Proactive risk identification before escalation</div>
+                            <div class="benefit-item">Streamlined regulatory reporting</div>
+                            <div class="benefit-item">Real-time visibility into counterparty health</div>
+                        </div>
+                    </div>
+
+                    <!-- Module 3 -->
+                    <div class="module-detail-card">
+                        <div class="module-detail-header">
+                            <div class="module-detail-number">3</div>
+                            <div>
+                                <div class="module-detail-title">Planning & Scheduling</div>
+                                <div class="module-detail-subtitle">Intelligent Calendar Management</div>
+                            </div>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li>Risk-based calendar view of all DD dates</li>
+                            <li>Automated distribution of follow-up assessments</li>
+                            <li>Ad-hoc trigger for unscheduled reviews</li>
+                            <li>Deadline management system</li>
+                            <li>Integrated alerts and reminders</li>
+                            <li>Pre-contract ending notifications</li>
+                            <li>Escalation workflows for overdue items</li>
+                            <li>Calendar synchronization with email systems</li>
+                        </ul>
+
+                        <div class="benefits-section">
+                            <div class="benefits-title">Key Benefits</div>
+                            <div class="benefit-item">Never miss critical deadlines</div>
+                            <div class="benefit-item">Automated escalation ensures timely action</div>
+                            <div class="benefit-item">Reduced administrative overhead</div>
+                        </div>
+                    </div>
+
+                    <!-- Module 4 -->
+                    <div class="module-detail-card">
+                        <div class="module-detail-header">
+                            <div class="module-detail-number">4</div>
+                            <div>
+                                <div class="module-detail-title">AI Intelligence</div>
+                                <div class="module-detail-subtitle">Intelligent Automation & Analytics</div>
+                            </div>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li>Intelligent document chatbot</li>
+                            <li>Natural language query across all documents</li>
+                            <li>Personalized AI agents for risk assessment</li>
+                            <li>KPI monitoring agents with anomaly detection</li>
+                            <li>Predictive analytics for early warnings</li>
+                            <li>Industry benchmark comparisons</li>
+                            <li>Automated recommendations</li>
+                            <li>Machine learning from historical patterns</li>
+                        </ul>
+
+                        <div class="benefits-section">
+                            <div class="benefits-title">Key Benefits</div>
+                            <div class="benefit-item">Reduce manual analysis time by 70%</div>
+                            <div class="benefit-item">Instant access to historical insights</div>
+                            <div class="benefit-item">Proactive issue detection before escalation</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div class="footer-left">
+                        <div class="footer-item">
+                            <span class="footer-label">Infrastructure</span>
+                            <span>AWS Frankfurt • 99.9% SLA • CSSF Compliant</span>
+                        </div>
+                        <div class="footer-item">
+                            <span class="footer-label">Support Included</span>
+                            <span>Email & Phone • Business Hours • Quarterly Reviews</span>
+                        </div>
+                    </div>
+
+                    <div class="acceptance-section">
+                        <a class="btn btn-accept"
+                           href="mailto:contact@fundvis.org?subject=Fundvis%20Proposal%20—%20Acceptance%20(HansaInvest)&body=Hello%20Fundvis%20Team%2C%0D%0A%0D%0AWe%20confirm%20we%20accept%20the%20proposal%20for%20the%20Third%20Party%20Oversight%20Platform.%0D%0A%0D%0ABest%20regards%2C%0D%0A">
+                            Accept Offer
+                        </a>
+
+                        <a class="btn btn-decline"
+                           href="mailto:contact@fundvis.org?subject=Fundvis%20Proposal%20—%20Change%20Request%20(HansaInvest)&body=Hello%20Fundvis%20Team%2C%0D%0A%0D%0AWe%20would%20like%20to%20request%20the%20following%20changes%3A%0D%0A-%20%0D%0A-%20%0D%0A%0D%0ABest%20regards%2C%0D%0A">
+                            Request Changes
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-nav" onclick="previousSlide()">← Back to Overview</button>
+                    <button class="btn btn-nav" onclick="nextSlide()" disabled>Next →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for expanded details -->
+    <div id="moduleModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="slide-indicator">
+        <div class="slide-dot active" onclick="goToSlide(0)"></div>
+        <div class="slide-dot" onclick="goToSlide(1)"></div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        const moduleDetails = [
+            {
+                title: "Module 1.0: Due Diligence Management",
+                sections: [
+                    { title: "Automated Distribution", content: "Instantly launch standardized or tailored due diligence questionnaires. Customize templates for different counterparty types and risk profiles. Automated reminders and escalation workflows. Support for multi-language questionnaires." },
+                    { title: "Structured Workflows", content: "Counterparties complete assessments directly within the platform. Real-time status tracking and centralized communication. Complete audit trail of all changes, comments, and decisions. Secure document storage with version control." },
+                    { title: "Planning Calendar", content: "Clear calendar view of all DD dates based on counterparty risk profile. Automated distribution of follow-up due diligence. Ad-hoc trigger capability for unscheduled assessments. Risk-based scheduling recommendations." }
+                ]
+            },
+            {
+                title: "Module 2.0: Risk Assessment & Monitoring",
+                sections: [
+                    { title: "Continuous Oversight", content: "KPI upload section for counterparty self-reporting. Document vault for KPI storage with audit trail. Incident management system with direct connection to CSSF and other regulators. Flexible risk updating based on new information." },
+                    { title: "Integrated Alerts", content: "Centralized alert and deadline system with customizable thresholds. Automated reminders and alerts for pre-contract ending. Escalation workflows for overdue items. Integration with calendar and email systems." },
+                    { title: "Performance Tracking", content: "Real-time visibility into counterparty KPI performance. Automated anomaly detection and alerts. Historical trend analysis. Benchmark comparison against industry standards." }
+                ]
+            },
+            {
+                title: "Module 3.0: Planning & Scheduling",
+                sections: [
+                    { title: "Intelligent Calendar", content: "Risk-based calendar view of all DD dates. Automated distribution of follow-up DD based on schedule. Ad-hoc trigger capability for unscheduled assessments. Visual timeline of upcoming deadlines." },
+                    { title: "Deadline Management", content: "Centralized deadline tracking system. Automated reminders at configurable intervals. Escalation workflows for overdue items. Integration with Outlook and Google Calendar." },
+                    { title: "Workflow Automation", content: "Automated follow-up distribution based on risk profile. Customizable escalation rules. Email notifications and calendar invites. Reporting on deadline compliance." }
+                ]
+            },
+            {
+                title: "Module 4.0: AI-Powered Intelligence",
+                sections: [
+                    { title: "Document Chatbot", content: "Query all documents and databases using natural language. Extract relevant information from questionnaires, reports, and historical data. Summarize complex information for quick review. Contextual recommendations based on document analysis." },
+                    { title: "Personalized AI Agents", content: "Dedicated agents for risk assessment and analysis. Personalized agents for KPI monitoring and anomaly detection. Automated recommendations based on industry benchmarks. Predictive analytics for early warning of potential issues." },
+                    { title: "Advanced Analytics", content: "Machine learning from historical patterns. Trend analysis and forecasting. Peer comparison and benchmarking. Automated insight generation and reporting." }
+                ]
+            }
+        ];
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            const dots = document.querySelectorAll('.slide-dot');
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            slides[n].classList.add('active');
+            dots[n].classList.add('active');
+            currentSlide = n;
+
+            // Update button states
+            document.querySelectorAll('.btn-nav').forEach(btn => { btn.disabled = false; });
+
+            const prevBtn = document.querySelector('.slide-1 .btn-nav:first-of-type');
+            if (prevBtn) prevBtn.disabled = (n === 0);
+
+            const nextBtn = document.querySelector('.slide-2 .btn-nav:last-of-type');
+            if (nextBtn) nextBtn.disabled = (n === slides.length - 1);
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) showSlide(currentSlide - 1);
+        }
+
+        function goToSlide(n) { showSlide(n); }
+
+        function expandModule(moduleIndex) {
+            const module = moduleDetails[moduleIndex];
+            let html = `<h2 class="modal-title">${module.title}</h2>`;
+
+            module.sections.forEach(section => {
+                html += `
+                    <div class="modal-section">
+                        <div class="modal-section-title">${section.title}</div>
+                        <p style="font-size: 14px; line-height: 1.6; color: #666;">${section.content}</p>
+                    </div>
+                `;
+            });
+
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('moduleModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('moduleModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('moduleModal');
+            if (event.target === modal) closeModal();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
